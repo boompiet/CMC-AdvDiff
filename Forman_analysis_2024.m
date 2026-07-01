@@ -6,11 +6,10 @@ close all;
 clear;
 
 % ---------------------------------------------------------------------
+% open Neper .tess files
 % ---------------------------------------------------------------------
-filename = sprintf('nfrom_morpho-cube(5).tess');
-filename = sprintf('n100-id1.tess');
-%filename = sprintf('8grains.tess');
 disp(['>> Processing ', filename]);
+filename = sprintf('n1000-id1.tess');
 
 % ---------------------------------------------------------------------
 % create Voronoi complex structure
@@ -78,17 +77,18 @@ clear fBO_3 % to reduce memory usage
 disp('>> get Forman geometry');
 % Kiprian 2023
 fcmplx = fgeo2026(fcmplx);
+cup12 = cup_mat(fcmplx,1,2);
+cup13 = cup_mat(fcmplx,1,3);
 cup31 = cup_mat(fcmplx,3,1);
 cup32 = cup_mat(fcmplx,3,2); 
-cup13 = cup_mat(fcmplx,1,3);
-star2 = build_star2026(fcmplx,2);
+star2 = build_star2026(fcmplx,2); % might not need this
 
 % Boom 2026
 % fcmplx = fgeo2026_3(fcmplx);
 % cup12 = cup_mat_3(fcmplx,1,2); 
+% cup13 = cup_mat_3(fcmplx,1,3);
 % cup31 = cup_mat_3(fcmplx,3,1);
 % cup32 = cup_mat_3(fcmplx,3,2); 
-% cup13 = cup_mat_3(fcmplx,1,3);
 % star2 = build_star2026_3(fcmplx,2); % only for some implementations
 
 % ---------------------------------------------------------------------
@@ -99,12 +99,12 @@ fs1 = spdiags(fcmplx(1).fvol, 0,fcmplx(1).num(1).val,fcmplx(1).num(1).val);
 fs2 = spdiags(fcmplx(2).fvol, 0,fcmplx(2).num(2).val,fcmplx(2).num(2).val);
 
 % ---------------------------------------------------------------------
-% set up graphite model for diffusion coefficients
+% set up model for diffusion coefficients
 % ---------------------------------------------------------------------
 %model;
 
 % ---------------------------------------------------------------------
 % solve coupled problem
 % ---------------------------------------------------------------------
-%solve_forman_Coupled_prml;
+solve_forman_Coupled_prml;
 
